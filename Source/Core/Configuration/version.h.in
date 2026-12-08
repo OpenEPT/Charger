@@ -1,0 +1,47 @@
+/**
+ ********************************************************************************
+ * @file	version.h
+ *
+ * @brief	Firmware version definition (generated from version.h.in by CMake).
+ * 			Single source of truth for the OpenEPT Charger firmware version.
+ * 			Follows the MAJOR.MINOR.PATCH scheme and is independent of the host
+ * 			communication protocol version.
+ *
+ * @note	Do not edit directly. The version value is provided to CMake via the
+ * 			mandatory FW_VERSION argument and substituted into this header at
+ * 			configure time.
+ *
+ * @author	Haris Turkmanovic
+ * @email	haris.turkmanovic@gmail.com
+ * @date	December 2026
+ ********************************************************************************
+ */
+#ifndef CORE_CONFIGURATION_VERSION_H_
+#define CORE_CONFIGURATION_VERSION_H_
+/**
+ * @defgroup FW_VERSION_GROUP Firmware version
+ * @{
+ */
+/**
+ * @brief OpenEPT Charger firmware version components (MAJOR.MINOR.PATCH)
+ */
+#define FW_VERSION_MAJOR			@FW_VERSION_MAJOR@
+#define FW_VERSION_MINOR			@FW_VERSION_MINOR@
+#define FW_VERSION_PATCH			@FW_VERSION_PATCH@
+
+/**
+ * @brief Host communication protocol version
+ *
+ * 			Increment only when the control message contract between the firmware
+ * 			and the host changes. Independent of the firmware version.
+ */
+#define FW_PROTOCOL_VERSION			1
+
+/**
+ * @brief Firmware version as a string literal (e.g. "1.0.0")
+ */
+#define FW_VERSION_STRING			"@FW_VERSION@"
+/**
+ * @}
+ */
+#endif /* CORE_CONFIGURATION_VERSION_H_ */

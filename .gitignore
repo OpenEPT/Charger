@@ -1,2 +1,3 @@
 /Source/Debug/*
+/Source/build/
 /Documentation/Doxygen/doxyOutput/
