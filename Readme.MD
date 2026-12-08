@@ -27,8 +27,6 @@ The Charger board is designed to operate together with the Energy Profiler Probe
 
 ## Single-Cell Battery Charger
 
-![OpenEPT Single-Cell Battery Charger](Documentation/img/openept-charger-board-top-view-on-orange-backdrop.png)
-
 * Programmable charging of single-cell lithium batteries at up to 1 A
 * Programmable termination voltage (3.65 to 4.6 V) and termination current (5, 10, or 20% of charge current)
 * Standalone operation, or automated charge/discharge cycles together with the EPP
