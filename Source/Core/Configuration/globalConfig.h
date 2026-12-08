@@ -68,6 +68,8 @@
 #define CONF_SYSTEM_EPP_PRESENT_PRIO        		5
 #define CONF_SYSTEM_LED1_PORT						0
 #define CONF_SYSTEM_LED1_PIN						0
+#define CONF_SYSTEM_USB_ENABLE_PORT					1	/* Port B */
+#define CONF_SYSTEM_USB_ENABLE_PIN					2	/* PB2 = USB_ENABLE (active high) */
 
 /* Status LED: LD2 on NUCLEO-L476RG is PA5 */
 #define	CONF_SYSTEM_ERROR_STATUS_DIODE_PORT			0	/* Port A */

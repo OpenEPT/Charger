@@ -121,6 +121,9 @@ static TaskHandle_t   prvSYSTEM_TASK_HANDLE;/*!< System task handle */
 
 #define	 SYSTEM_LED1_PORT        			CONF_SYSTEM_LED1_PORT
 #define  SYSTEM_LED1_PIN         			CONF_SYSTEM_LED1_PIN
+
+#define	 SYSTEM_USB_ENABLE_PORT        		CONF_SYSTEM_USB_ENABLE_PORT
+#define  SYSTEM_USB_ENABLE_PIN         		CONF_SYSTEM_USB_ENABLE_PIN
 /**
  * @brief GPIO callback function for user button press events (PC13 on NUCLEO-L476RG)
  *
@@ -252,6 +255,27 @@ static system_status_t prvSYSTEM_InitLED1Pin(void)
 
 	if(DRV_GPIO_Pin_Init(SYSTEM_LED1_PORT, SYSTEM_LED1_PIN, &diode_pin_conf) != DRV_GPIO_STATUS_OK)
 		return SYSTEM_STATUS_ERROR;
+
+	return SYSTEM_STATUS_OK;
+}
+/**
+ * @brief Initialize the USB_ENABLE pin (PB2) as a push-pull output.
+ *        Driven high at the end of system init to power/enable the USB PHY.
+ */
+static system_status_t prvSYSTEM_InitUSBEnablePin(void)
+{
+	drv_gpio_pin_init_conf_t usb_en_pin_conf;
+	usb_en_pin_conf.mode = DRV_GPIO_PIN_MODE_OUTPUT_PP;
+	usb_en_pin_conf.pullState = DRV_GPIO_PIN_PULL_NOPULL;
+
+	if(DRV_GPIO_Port_Init(SYSTEM_USB_ENABLE_PORT) != DRV_GPIO_STATUS_OK)
+		return SYSTEM_STATUS_ERROR;
+
+	if(DRV_GPIO_Pin_Init(SYSTEM_USB_ENABLE_PORT, SYSTEM_USB_ENABLE_PIN, &usb_en_pin_conf) != DRV_GPIO_STATUS_OK)
+		return SYSTEM_STATUS_ERROR;
+
+	/* Keep USB disabled until explicitly enabled at the end of init. */
+	DRV_GPIO_Pin_SetState(SYSTEM_USB_ENABLE_PORT, SYSTEM_USB_ENABLE_PIN, GPIO_PIN_RESET);
 
 	return SYSTEM_STATUS_OK;
 }
@@ -388,6 +412,12 @@ static void prvSYSTEM_Task(void *argument)
 				break;
 			}
 
+			if(prvSYSTEM_InitUSBEnablePin() != SYSTEM_STATUS_OK)
+			{
+				prvSYSTEM_DATA.state = SYSTEM_STATE_ERROR;
+				break;
+			}
+
 			if(CONFIGURATION_Init(2000) != CONFIGURATION_STATUS_OK)
 			{
 				prvSYSTEM_DATA.state = SYSTEM_STATE_ERROR;
@@ -433,6 +463,9 @@ static void prvSYSTEM_Task(void *argument)
 			xSemaphoreGive(prvSYSTEM_DATA.initSig);
 
 			SYSTEM_SetOpState(SYSTEM_OPSTATE_CHARGING_DONE);
+
+			/* Enable USB at the very end of init: PB2 = USB_ENABLE, drive high. */
+			DRV_GPIO_Pin_SetState(SYSTEM_USB_ENABLE_PORT, SYSTEM_USB_ENABLE_PIN, GPIO_PIN_SET);
 
 			prvSYSTEM_DATA.state = SYSTEM_STATE_SERVICE;
 
