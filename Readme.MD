@@ -1,232 +1,239 @@
-OpenEPT is an open-source hardware and software platform designed to help engineers measure, analyze, and optimize energy consumption in battery-powered embedded systems. Unlike conventional power analyzers that offer limited functionality and rely on proprietary software, OpenEPT combines energy profiling, programmable load emulation, and battery characterization in a single, fully open-source ecosystem. Its open architecture allows developers to easily extend its capabilities, customize its functionality, and integrate it into automated testing and measurement workflows.
+# OpenEPT — Single-Cell Battery Charger Firmware
 
-[![Logo](Documentation/img/logo.png)](https://openept.net)
+[![OpenEPT](Documentation/img/logo.png)](https://openept.net)
 
-Official [youtube](https://www.youtube.com/playlist?list=PLTG-EoxvlLos_3Sex3R0yfDCwpDYyRSOo) channel
+**Open-source STM32 firmware for programmable single-cell lithium battery charging, standalone operation, and integration with the Energy Profiler Probe.**
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M51XTW8X)
+`STM32L476RG` · `Cortex-M4F` · `Programmable charging` · `EPP integration` · `CMake`
 
----
-
-# Content
-
-- [Features](#features)
-- [Charger Board](#charger-board)
-- [Import and build project](#import-and-build-project)
-- [Contributor guide](#contributor-guide)
-- [Documentation](#documentation)
-- [Acknowledgments](#acknowledgments)
-
----
-
-# Features
-
-The OpenEPT Charger is being developed as an extension of the OpenEPT hardware platform, providing dedicated battery-charging functionality and integration with the Energy Profiler Probe.
-
-The Charger board is designed to operate together with the Energy Profiler Probe through the dedicated charger interface available on the latest EPP hardware revision.
-
-## Single-Cell Battery Charger
-
-* Programmable charging of single-cell lithium batteries at up to 1 A
-* Programmable termination voltage (3.65 to 4.6 V) and termination current (5, 10, or 20% of charge current)
-* Standalone operation, or automated charge/discharge cycles together with the EPP
-* Dimensions: 54 x 52 x 15 mm (2.13 x 2.05 x 0.59 in)
-* Weight: ~16 g (0.56 oz)
-
-> **Note:** The Charger hardware and firmware are currently under development. Additional features, hardware documentation, firmware instructions, and board specifications will be added as development progresses.
-
----
-
-# Charger Board
-
-The OpenEPT Charger board provides the hardware platform for adding controlled battery charging to the OpenEPT ecosystem. Together with the Energy Profiler Probe, it is intended to enable experiments that combine battery charging, controlled discharge, battery characterization, and energy profiling within the same platform.
-
-The first revision of the Charger board is currently under development.
+[Website](https://openept.net) · [Documentation](https://www.openept.net/pages/materials) · [Video tutorials](https://www.youtube.com/playlist?list=PLTG-EoxvlLos_3Sex3R0yfDCwpDYyRSOo) · [Support on Ko-fi](https://ko-fi.com/M4M51XTW8X)
 
 ![OpenEPT Charger Board](Documentation/img/charger-fview.png)
 
-*OpenEPT Charger board.*
+## Why OpenEPT Charger?
 
-### Connectors
+The **OpenEPT Single-Cell Battery Charger** extends the OpenEPT ecosystem with configurable battery charging. This repository contains firmware for the **STM32L476RG (Cortex-M4F)** microcontroller on the Charger board. The Charger is designed to operate independently or alongside the **Energy Profiler Probe (EPP)** through the dedicated charger interface on compatible EPP hardware.
 
-The main external connections and interfaces of the Charger board are listed below.
+Together, the two boards are intended to support repeatable charge/discharge experiments, battery characterization, and energy profiling within a single open-source hardware and software ecosystem. The open design gives developers a starting point for customizing charging behavior and integrating battery experiments into automated workflows.
 
-| PCB Label | Interface | Description |
-|-----------|-----------|-------------|
-| **USB-C** | USB (data only) | USB-C connector used for data communication with the host computer only; it does not power the board. |
-| **SWD** (`GND`, `SWCLK`, `SWD`, `SWO`, `BOOT0`, `NRST`, `3V3`) | Debug / programming | Serial-wire debug header used to flash and debug the on-board MCU. |
-| **J3** | EPP charger interface | Interface used to connect the Charger to the Energy Profiler Probe for combined charge and discharge operation. |
-| **XT30** | Battery | XT30 connector for the single-cell battery being charged. |
-| **5 V power jack** | Power supply (5 V) | Barrel connector providing the 5 V supply that powers the Charger board. |
+> **Development status:** The supplied project documentation describes the Charger hardware and firmware as **under development**. Hardware details, supported functions, and procedures may change. Check the repository's latest releases and hardware documentation before using the board with a battery.
 
----
+## At a glance
 
-# Import and build project
+| Capability | Specification / implementation |
+|---|---|
+| Battery type | Single-cell lithium battery |
+| Programmable charging current | Up to **1 A** |
+| Termination voltage | Configurable from **3.65 to 4.6 V** |
+| Termination current | Selectable at **5%, 10%, or 20%** of charge current |
+| Operating modes | Standalone charging; intended coordinated operation with EPP |
+| EPP integration | Dedicated Charger-to-EPP interface for combined charge/discharge workflows |
+| MCU | **STM32L476RG**, Arm Cortex-M4F |
+| Build system | **CMake**, GNU Arm Embedded GCC; STM32CubeIDE 2.x support |
+| Board dimensions | **54 × 52 × 15 mm** |
+| Board weight | Approximately **16 g** |
 
-The Charger firmware uses a **CMake** build system together with the **GNU Arm Embedded** toolchain (`arm-none-eabi-gcc`). The CMake project is located in `Source` and can be built either directly from the command line or by importing it into STM32CubeIDE. The target MCU is the **STM32L476RG** (Cortex-M4F).
+> **Safety:** Charging parameters must match the connected cell's manufacturer specifications. The supported voltage range is a configurability specification, **not** a recommendation to charge every lithium cell to 4.6 V. Use suitable battery protection and supervision, especially during experimental charging and discharge cycles.
 
-The firmware version (`FW_VERSION`) is a **mandatory** build parameter. It is supplied by the CMake presets (and can be overridden on the command line) and is propagated into the generated `version.h` header, which the firmware reports through its `FW_VER` parameter.
+## Contents
 
-## Build from binary
+- [Quick start](#quick-start)
+- [Firmware architecture](#firmware-architecture)
+- [Repository structure](#repository-structure)
+- [Configuration and firmware versioning](#configuration-and-firmware-versioning)
+- [Build targets and outputs](#build-targets-and-outputs)
+- [STM32CubeIDE workflow](#stm32cubeide-workflow)
+- [Hardware overview](#hardware-overview)
+- [Documentation and support](#documentation-and-support)
+- [Contributing](#contributing)
+- [Acknowledgments](#acknowledgments)
+
+## Quick start
 
 ### Prerequisites
 
-| Tool | Version | Notes |
-|------|---------|-------|
-| CMake | ≥ 3.22 | |
-| GNU Arm Embedded (`arm-none-eabi-gcc`) | **≥ 13** (14.x recommended) | GCC ≤ 12 is not supported. The toolchain bundled with STM32CubeIDE works. |
-| GNU Make *(default)* or Ninja | — | Build driver; `make` is preinstalled on most Linux systems. |
+| Tool | Requirement |
+|---|---|
+| CMake | **3.22** or newer |
+| GNU Arm Embedded GCC (`arm-none-eabi-gcc`) | **13** or newer; **14.x** recommended. GCC 12 and earlier are not supported. |
+| Build driver | GNU Make (default) or Ninja with a compatible configuration |
 
-The `arm-none-eabi-gcc` toolchain must be on your `PATH`. If you use the copy bundled with STM32CubeIDE, it is located under:
+Ensure `arm-none-eabi-gcc` is on your `PATH`. STM32CubeIDE includes a compatible toolchain; its executable directory is typically located under:
 
-```
+```text
 <STM32CubeIDE>/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.<version>/tools/bin
 ```
 
-### Configure and build
-
-From the firmware root (`Source`):
+From the repository root:
 
 ```bash
-cmake --preset Debug          # or: cmake --preset Release
+cd Source
+cmake --preset Debug
 cmake --build --preset Debug
 ```
 
-To override the firmware version (e.g. for a release build):
+For a release build:
 
 ```bash
+cmake --preset Release
+cmake --build --preset Release
+```
+
+The resulting firmware artifacts are written to `Source/build/Debug/` or `Source/build/Release/`.
+
+> **Note:** These commands compile the firmware; they do not flash the board. See the [STM32CubeIDE workflow](#stm32cubeide-workflow) for programming and debugging.
+
+## Firmware architecture
+
+The firmware runs on the **STM32L476RG** microcontroller and provides the embedded control foundation for programmable charging and EPP-coordinated battery experiments. The diagram below is a **functional overview**, not a claim about the firmware's internal task or module structure.
+
+```mermaid
+flowchart TB
+    HOST[Host / OpenEPT workflow]
+    EPP[Energy Profiler Probe]
+    USB[USB-C data interface]
+    IF[EPP Charger interface]
+    subgraph CHARGER[STM32L476RG Charger firmware]
+      CONTROL[Charging control and configuration]
+      MONITOR[Battery monitoring]
+      OP[Standalone operation]
+    end
+    BAT[Single-cell lithium battery]
+    PWR[5 V external power supply]
+    HOST --- USB
+    EPP --- IF
+    USB --- CONTROL
+    IF --- CONTROL
+    CONTROL --- MONITOR
+    CONTROL --- OP
+    MONITOR --- BAT
+    CONTROL --- BAT
+    PWR --> CHARGER
+```
+
+*Conceptual block diagram based on the documented capabilities and interfaces. Exact firmware modules, communication protocols, and scheduling architecture should be documented once verified against the source code.*
+
+### Main functions
+
+| Function | Role |
+|---|---|
+| Charging control | Configures charging current and termination conditions |
+| Battery monitoring | Supports observation of battery charging behavior |
+| Standalone operation | Allows use of the Charger without a coordinated EPP cycle |
+| EPP coordination | Enables intended combined charge/discharge workflows through the dedicated interface |
+| Firmware version reporting | Exposes the firmware version through the `FW_VER` parameter |
+
+## Repository structure
+
+The CMake project is located in `Source/`:
+
+```text
+Source/
+├── CMakeLists.txt       # CMake project entry point
+├── CMakePresets.json    # Debug / Release configuration and version defaults
+└── build/               # Generated build files and artifacts
+    ├── Debug/
+    └── Release/
+```
+
+*Only paths established by the supplied README are shown here. See the source tree for the MCU startup, application, and peripheral implementation files.*
+
+## Configuration and firmware versioning
+
+The firmware version, **`FW_VERSION`**, is a **required CMake configuration parameter**. It is supplied by `Source/CMakePresets.json` by default, can be overridden during configuration, and is propagated into the generated `version.h` header. The firmware exposes this version through the `FW_VER` parameter.
+
+To specify a version for a release build:
+
+```bash
+cd Source
 cmake --preset Release -DFW_VERSION=2.0.1
 cmake --build --preset Release
 ```
 
-> The default firmware version is configured in `Source/CMakePresets.json`.
+The example version above is illustrative; use the actual release version when publishing binaries.
 
-### Output files
+For charging settings, supported command interfaces, and calibration procedures, consult the current firmware source and [developer materials](https://www.openept.net/pages/materials). The supplied README does not establish specific configuration file paths or communication command formats.
 
-After a successful build, the artifacts are placed in `Source/build/<Debug|Release>/`:
+## Build targets and outputs
 
-| File | Description |
-|------|-------------|
-| `Charger.elf` / `.bin` / `.hex` / `.map` | Charger firmware image |
-| `generated/version.h` | Auto-generated version header |
+The documented build produces the Charger firmware image.
 
-## Import and build inside STM32CubeIDE
+| Artifact | Description |
+|---|---|
+| `Charger.elf` | Firmware executable and debugging symbols |
+| `Charger.bin` | Raw firmware image |
+| `Charger.hex` | Intel HEX firmware image |
+| `Charger.map` | Linker memory map |
+| `generated/version.h` | Generated firmware version header |
 
-STM32CubeIDE (2.x or newer, providing the native **STM32 CMake Project** importer) can build the project directly. It bundles a compatible CMake, build driver, and `arm-none-eabi-gcc`, so no additional tools are required.
+Output directory: `Source/build/<Debug|Release>/`.
 
-### Step 1: Install STM32CubeIDE
+## STM32CubeIDE workflow
 
-Download the latest version from [this link](https://www.st.com/en/development-tools/stm32cubeide.html) and install it following the standard STMicroelectronics instructions.
+STM32CubeIDE **2.x or newer** supports importing the CMake project directly.
 
-### Step 2: Import the CMake project
+1. Install [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html).
+2. Clone this repository or download its ZIP archive.
+3. In STM32CubeIDE, select **File → Import → STM32 Project → STM32 CMake Project**.
+4. Select `Source/`, which contains `CMakeLists.txt` and `CMakePresets.json`.
+5. Choose the **Debug** or **Release** preset and complete the import.
+6. Use **Build Project** to generate the firmware artifacts.
+7. To flash and debug, create an **STM32 C/C++ Application** debug configuration, set the application to `build/Debug/Charger.elf`, select the connected **ST-LINK**, and start debugging.
 
-1. In STM32CubeIDE, open **File → Import…**.
-2. Select **STM32 Project → STM32 CMake Project**, then click **Next**.
-3. For the project location, browse to **`Source`** (the folder that contains `CMakeLists.txt` and `CMakePresets.json`).
-4. Select the **Debug** (or **Release**) preset and finish the wizard.
+## Hardware overview
 
-### Step 3: Build
+The Charger is designed for standalone charging or connection to the Energy Profiler Probe through the charger interface available on compatible EPP revisions.
 
-Right-click the imported project and choose **Build Project** (or use the hammer icon). The resulting `Charger.elf`, `.bin`, and `.hex` files appear under `build/Debug/` (or `build/Release/`).
+![OpenEPT Charger Board](Documentation/img/charger-fview.png)
 
-### Step 4: Run and debug
+*OpenEPT Single-Cell Battery Charger board.*
 
-Create an **STM32 C/C++ Application** debug configuration, set the **C/C++ Application** field to `build/Debug/Charger.elf`, select your ST-LINK, and start the session to flash and debug the board.
+### Connectors
 
----
+| PCB label | Interface | Description |
+|---|---|---|
+| `USB-C` | USB data | Host data communication only; **does not power the board** |
+| `SWD` | Debug / programming | Header with `GND`, `SWCLK`, `SWD`, `SWO`, `BOOT0`, `NRST`, `3V3` |
+| `J3` | EPP charger interface | Connects the Charger to the Energy Profiler Probe |
+| `XT30` | Battery | Connection for the single-cell battery being charged |
+| `5 V power jack` | External supply | Barrel connector supplying **5 V** to the Charger |
 
-# Contributor guide
+### Board specifications
 
-## Step 1:  Fork the Repository
+| Parameter | Value |
+|---|---|
+| Dimensions | **54 × 52 × 15 mm** (2.13 × 2.05 × 0.59 in) |
+| Weight | Approximately **16 g** (0.56 oz) |
+| Supported battery arrangement | Single cell |
+| Charging current | Up to **1 A** |
+| Configurable termination voltage | **3.65–4.6 V** |
+| Configurable termination current | **5%, 10%, or 20%** of charging current |
 
-To start contributing, fork the main repository to your own GitHub account:
+## Documentation and support
 
-1. Navigate to the repository you want to contribute to.
-2. Click the **Fork** button in the upper-right corner. *(This is an example for `OpenEPT/FEPLib` repo.)*
-![Fork](Documentation/img/fork.png)
-3. This will create a copy of the repository under your GitHub account.
+- [OpenEPT project website](https://openept.net)
+- [Developer materials and documentation](https://www.openept.net/pages/materials)
+- [Official video playlist](https://www.youtube.com/playlist?list=PLTG-EoxvlLos_3Sex3R0yfDCwpDYyRSOo)
+- [Support OpenEPT on Ko-fi](https://ko-fi.com/M4M51XTW8X)
 
-## Step 2: Clone the Forked Repository
+Use GitHub Issues in this repository to report reproducible firmware problems or suggest improvements. Include the firmware version, board revision, reproduction steps, and relevant logs when available.
 
-Once the repository is forked, clone it to your local machine:
+## Contributing
 
-```bash
-# Replace <your-username> with your GitHub username
-git clone https://github.com/<your-username>/<repository-name>.git
-cd <repository-name>
-```
+Contributions are welcome, including bug fixes, documentation improvements, charging-control enhancements, and automated battery-test workflows.
 
-## Step 3: Create a New Branch
+1. Fork the repository and create a focused branch (`feature/<name>` or `bug/<name>`).
+2. Implement and test your change; document changes to charging parameters, safety behavior, or host interfaces.
+3. Open a pull request describing the motivation, implementation, and validation performed.
 
-Before making changes, create a new branch based on the type of contribution:
-- For new features, name the branch `feature/<name>`.
-- For bug fixes, name the branch `bug/<name>`.
+Please consult the [developer documentation](https://www.openept.net/pages/materials) before changing charging or protection behavior.
 
-To create a branch:
+## Acknowledgments
 
-```bash
-# Replace <branch-name> with your branch name
-# Example for a feature: feature/apard32690_lib
-# Example for a bug fix: bug/fix_esp12e_lib
-git checkout -b <branch-name>
-```
-## Step 4: Make your changes
+OpenEPT development has received support from [NLnet](https://nlnet.nl/).
 
-Make the necessary changes to your branch. Test thoroughly to ensure your contribution does not introduce new issues.
-
-Before any changes, please read developer [Documentation](#documentation)
-
-## Step 5: Commit your changes
-
-Once your changes are ready, stage and commit them:
-
-```bash
-git add .
-# Write a descriptive commit message
-git commit -m "Description of the changes made"
-```
-## Step 6: Push Your Changes to Your Fork
-
-Push the changes to your forked repository:
-
-```bash
-# Push the branch to your fork
-git push origin <branch-name>
-```
-## Step 7: Create a Pull Request
-1. Navigate to your forked repository on GitHub.
-2. Switch to the branch you just pushed.
-3. Click the **Compare & pull request** button.
-![PullRequest](Documentation/img/pull-request.png)
-4. Ensure the base repository is set to the main/master repository and the base branch is `main
-5. Provide a descriptive title and detailed description for your pull request.
-6. Add appropriate reviewers
-7. Submit the pull request.
-
-## Step 8: Collaborate on the Review Process
-
-Once the pull request is submitted:
-1. Wait for project maintainers to review your changes.
-2. Address any feedback provided by making additional commits to your branch.
-3. Once approved, the maintainers will merge your changes.
-
-## Step 9: Sync with the Main Repository
-
-After your changes are merged, keep your fork updated with the main repository to avoid conflicts:
-```bash
-git remote add upstream https://github.com/<original-owner>/<repository-name>.git
-git fetch upstream
-git checkout main
-git merge upstream/main
-```
----
-
-# Documentation
-
-For detailed developer instructions and additional OpenEPT materials, please see the [Materials](https://www.openept.net/pages/materials) section on the official project website.
+[![NLnet](https://nlnet.nl/image/logo_nlnet.svg)](https://nlnet.nl/)
 
 ---
 
-# Acknowledgments
-
-[![NLNet](https://nlnet.nl/image/logo_nlnet.svg)](https://nlnet.nl/)
+**OpenEPT** — Open hardware, open firmware, and open tools for energy-aware embedded development.
