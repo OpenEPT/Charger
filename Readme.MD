@@ -1,8 +1,8 @@
+OpenEPT is an open-source hardware and software platform designed to help engineers measure, analyze, and optimize energy consumption in battery-powered embedded systems. Unlike conventional power analyzers that offer limited functionality and rely on proprietary software, OpenEPT combines energy profiling, programmable load emulation, and battery characterization in a single, fully open-source ecosystem. Its open architecture allows developers to easily extend its capabilities, customize its functionality, and integrate it into automated testing and measurement workflows.
+
 [![Properties](Documentation/img/logo.png)](https://openept.net)
 
-Open-source battery charger platform developed as part of the OpenEPT ecosystem. The Charger board is intended to extend the OpenEPT platform with battery charging capabilities and to provide the hardware foundation for integrated battery charging, characterization, and energy-profiling experiments.
-
-Official [YouTube](https://www.youtube.com/playlist?list=PLTG-EoxvlLos_3Sex3R0yfDCwpDYyRSOo) channel
+Official [youtube](https://www.youtube.com/playlist?list=PLTG-EoxvlLos_3Sex3R0yfDCwpDYyRSOo) channel
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/M4M51XTW8X)
 
