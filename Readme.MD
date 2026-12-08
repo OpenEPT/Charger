@@ -25,6 +25,16 @@ The OpenEPT Charger is being developed as an extension of the OpenEPT hardware p
 
 The Charger board is designed to operate together with the Energy Profiler Probe through the dedicated charger interface available on the latest EPP hardware revision.
 
+## Single-Cell Battery Charger
+
+![OpenEPT Single-Cell Battery Charger](Documentation/img/openept-charger-board-top-view-on-orange-backdrop.png)
+
+* Programmable charging of single-cell lithium batteries at up to 1 A
+* Programmable termination voltage (3.65 to 4.6 V) and termination current (5, 10, or 20% of charge current)
+* Standalone operation, or automated charge/discharge cycles together with the EPP
+* Dimensions: 54 x 52 x 15 mm (2.13 x 2.05 x 0.59 in)
+* Weight: ~16 g (0.56 oz)
+
 > **Note:** The Charger hardware and firmware are currently under development. Additional features, hardware documentation, firmware instructions, and board specifications will be added as development progresses.
 
 ---
@@ -35,9 +45,21 @@ The OpenEPT Charger board provides the hardware platform for adding controlled b
 
 The first revision of the Charger board is currently under development.
 
-![OpenEPT Charger Board](Documentation/img/charger.png)
+![OpenEPT Charger Board](Documentation/img/charger-fview.png)
 
 *OpenEPT Charger board.*
+
+### Connectors
+
+The main external connections and interfaces of the Charger board are listed below.
+
+| PCB Label | Interface | Description |
+|-----------|-----------|-------------|
+| **USB-C** | USB (data only) | USB-C connector used for data communication with the host computer only; it does not power the board. |
+| **SWD** (`GND`, `SWCLK`, `SWD`, `SWO`, `BOOT0`, `NRST`, `3V3`) | Debug / programming | Serial-wire debug header used to flash and debug the on-board MCU. |
+| **J3** | EPP charger interface | Interface used to connect the Charger to the Energy Profiler Probe for combined charge and discharge operation. |
+| **XT30** | Battery | XT30 connector for the single-cell battery being charged. |
+| **5 V power jack** | Power supply (5 V) | Barrel connector providing the 5 V supply that powers the Charger board. |
 
 ---
 
